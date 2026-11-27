@@ -274,7 +274,7 @@
   {
    "name": "EP10 PM 17:30 — 따뜻한 골든 + 매트(암부 리프트)",
    "ok": true,
-   "detail": "(52.6, 44.3, 0.012, 0.163)"
+   "detail": "(56.0, 44.3, 0.018, 0.163)"
   },
   {
    "name": "강도 0% = 원본과 거의 같음",
@@ -319,7 +319,7 @@
   {
    "name": "EP10 PM 17:30 — 따뜻한 골든 + 매트(암부 리프트)",
    "ok": true,
-   "detail": "(52.6, 44.3, 0.012, 0.163)"
+   "detail": "(56.0, 44.3, 0.018, 0.163)"
   },
   {
    "name": "강도 0% = 원본과 거의 같음",
@@ -484,12 +484,12 @@
   {
    "name": "꾹 누르면 원본(필터 전) 표시",
    "ok": true,
-   "detail": "(17.68, 44.3, 52.6)"
+   "detail": "(15.59, 44.3, 56.0)"
   },
   {
    "name": "손을 떼면 필터본 복귀",
    "ok": true,
-   "detail": "(52.6, 52.6)"
+   "detail": "(56.0, 56.0)"
   },
   {
    "name": "크게 보기 버튼 표시",
@@ -504,12 +504,12 @@
   {
    "name": "라이트박스 이미지 로드",
    "ok": true,
-   "detail": "{'w': 480, 'h': 360, 'r': 127.322265625, 'g': 104.621826171875, 'b': 74.643310546875, 'wb': 52.678955078125}"
+   "detail": "{'w': 480, 'h': 360, 'r': 126.752197265625, 'g': 102.73876953125, 'b': 70.631591796875, 'wb': 56.12060546875}"
   },
   {
    "name": "라이트박스에 필터 반영(현재 결과와 같은 방향)",
    "ok": true,
-   "detail": "(52.7, 52.6)"
+   "detail": "(56.1, 56.0)"
   },
   {
    "name": "라이트박스에서도 꾹 누르면 원본 배지",
@@ -525,36 +525,6 @@
    "name": "라이트박스 닫힘",
    "ok": true,
    "detail": ""
-  },
-  {
-   "name": "자르기 모드 진입",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "name": "자르기 중 필터 칩 숨김",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "name": "4:5 자르기 적용",
-   "ok": true,
-   "detail": "0.8"
-  },
-  {
-   "name": "자르기 후 캔버스 비율 4:5",
-   "ok": true,
-   "detail": "(288, 360)"
-  },
-  {
-   "name": "90° 회전",
-   "ok": true,
-   "detail": "{'rot': 90, 'flip': False}"
-  },
-  {
-   "name": "좌우반전",
-   "ok": true,
-   "detail": "{'rot': 90, 'flip': True}"
   },
   {
    "name": "자르기 모드 진입",
@@ -609,12 +579,12 @@
   {
    "name": "PNG 저장 다운로드",
    "ok": true,
-   "detail": "['/workspace/downloads/daily-instamood-filter/test/downloads/daily-instamood-20261128-060203.png']"
+   "detail": "['/workspace/downloads/daily-instamood-filter/test/downloads/daily-instamood-20261128-061139.png']"
   },
   {
    "name": "파일명 daily-instamood-*.png",
    "ok": true,
-   "detail": "daily-instamood-20261128-060203.png"
+   "detail": "daily-instamood-20261128-061139.png"
   },
   {
    "name": "PNG 원본 해상도 유지(1200x900)",
@@ -629,7 +599,7 @@
   {
    "name": "JPG 저장 다운로드",
    "ok": true,
-   "detail": "['/workspace/downloads/daily-instamood-filter/test/downloads/daily-instamood-20261128-060203.jpg']"
+   "detail": "['/workspace/downloads/daily-instamood-filter/test/downloads/daily-instamood-20261128-061139.jpg']"
   },
   {
    "name": "JPG 형식/해상도",
@@ -659,12 +629,12 @@
   {
    "name": "전체 JPG 2장 저장",
    "ok": true,
-   "detail": "['daily-instamood-20261128-060215-1.jpg', 'daily-instamood-20261128-060215-2.jpg']"
+   "detail": "['daily-instamood-20261128-061151-1.jpg', 'daily-instamood-20261128-061151-2.jpg']"
   },
   {
    "name": "전체 저장 파일명 -1 / -2",
    "ok": true,
-   "detail": "['daily-instamood-20261128-060215-1.jpg', 'daily-instamood-20261128-060215-2.jpg']"
+   "detail": "['daily-instamood-20261128-061151-1.jpg', 'daily-instamood-20261128-061151-2.jpg']"
   },
   {
    "name": "전체 저장 알림",
@@ -679,12 +649,12 @@
   {
    "name": "사진 앱 저장 → 공유 시트 호출",
    "ok": true,
-   "detail": "{'files': [{'name': 'daily-instamood-20261128-060220.jpg', 'type': 'image/jpeg'}], 'title': '데일리 인스타무드 필터'}"
+   "detail": "{'files': [{'name': 'daily-instamood-20261128-061155.jpg', 'type': 'image/jpeg'}], 'title': '데일리 인스타무드 필터'}"
   },
   {
    "name": "공유 파일 jpg · 앱 이름",
    "ok": true,
-   "detail": "{'files': [{'name': 'daily-instamood-20261128-060220.jpg', 'type': 'image/jpeg'}], 'title': '데일리 인스타무드 필터'}"
+   "detail": "{'files': [{'name': 'daily-instamood-20261128-061155.jpg', 'type': 'image/jpeg'}], 'title': '데일리 인스타무드 필터'}"
   },
   {
    "name": "공유 성공 시 완료 알림",
@@ -729,7 +699,7 @@
   {
    "name": "슬라이더 3회 렌더 3초 이내",
    "ok": true,
-   "detail": "40"
+   "detail": "52"
   },
   {
    "name": "외부 요청 0건",
@@ -739,7 +709,7 @@
   {
    "name": "모든 요청이 같은 출처",
    "ok": true,
-   "detail": "61"
+   "detail": "58"
   },
   {
    "name": "콘솔 에러 0건",
@@ -761,7 +731,6 @@
   "/workspace/downloads/daily-instamood-filter/test/screens/webkit_05_outdoor_ep08.png",
   "/workspace/downloads/daily-instamood-filter/test/screens/webkit_06_multi.png",
   "/workspace/downloads/daily-instamood-filter/test/screens/webkit_08_zoom.png",
-  "/workspace/downloads/daily-instamood-filter/test/screens/webkit_09_crop.png",
   "/workspace/downloads/daily-instamood-filter/test/screens/webkit_09_crop.png",
   "/workspace/downloads/daily-instamood-filter/test/screens/webkit_10_export.png",
   "/workspace/downloads/daily-instamood-filter/test/screens/webkit_11_save_overlay.png",
@@ -823,9 +792,6 @@
   "http://127.0.0.1:8802/sw.js",
   "http://127.0.0.1:8802/",
   "http://127.0.0.1:8802/manifest.json",
-  "http://127.0.0.1:8802/sw.js",
-  "http://127.0.0.1:8802/",
-  "http://127.0.0.1:8802/manifest.json",
   "http://127.0.0.1:8802/",
   "http://127.0.0.1:8802/manifest.json",
   "http://127.0.0.1:8802/",
@@ -833,16 +799,16 @@
   "http://127.0.0.1:8802/sw.js"
  ],
  "downloads": [
-  "/workspace/downloads/daily-instamood-filter/test/downloads/daily-instamood-20261128-060203.png",
-  "/workspace/downloads/daily-instamood-filter/test/downloads/daily-instamood-20261128-060203.jpg",
-  "/workspace/downloads/daily-instamood-filter/test/downloads/daily-instamood-20261128-060215-1.jpg",
-  "/workspace/downloads/daily-instamood-filter/test/downloads/daily-instamood-20261128-060215-2.jpg"
+  "/workspace/downloads/daily-instamood-filter/test/downloads/daily-instamood-20261128-061139.png",
+  "/workspace/downloads/daily-instamood-filter/test/downloads/daily-instamood-20261128-061139.jpg",
+  "/workspace/downloads/daily-instamood-filter/test/downloads/daily-instamood-20261128-061151-1.jpg",
+  "/workspace/downloads/daily-instamood-filter/test/downloads/daily-instamood-20261128-061151-2.jpg"
  ],
  "perf": {
-  "slider_render_ms_3x": 40
+  "slider_render_ms_3x": 52
  },
  "summary": {
-  "total": 150,
-  "passed": 150
+  "total": 144,
+  "passed": 144
  }
 }
