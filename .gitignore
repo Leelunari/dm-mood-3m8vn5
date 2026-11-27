@@ -1,0 +1,7 @@
+ref/
+test/preview/
+test/screens/
+test/downloads/
+test/tmp/
+__pycache__/
+.DS_Store

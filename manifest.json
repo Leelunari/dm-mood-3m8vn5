@@ -1,0 +1,34 @@
+{
+  "name": "데일리 인스타무드 필터 · 오프라인 프리셋",
+  "short_name": "인스타무드",
+  "description": "매일 쓰는 장면별 색감 프리셋 10종. 사진은 기기 안에서만 보정하는 오프라인 필터 에디터",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f4f2",
+  "theme_color": "#f3f4f2",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

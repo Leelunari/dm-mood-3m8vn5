@@ -1,0 +1,755 @@
+{
+ "engine": "chromium",
+ "checks": [
+  {
+   "name": "앱 이름 \"데일리 인스타무드 필터\" (title)",
+   "ok": true,
+   "detail": "데일리 인스타무드 필터 · 오프라인 프리셋"
+  },
+  {
+   "name": "상단 브랜드 \"데일리 인스타무드\"",
+   "ok": true,
+   "detail": "데일리 인스타무드Daily Instamood · Season 01"
+  },
+  {
+   "name": "noindex, nofollow 유지",
+   "ok": true,
+   "detail": "noindex, nofollow"
+  },
+  {
+   "name": "manifest 연결",
+   "ok": true,
+   "detail": "http://127.0.0.1:8802/manifest.json"
+  },
+  {
+   "name": "manifest 이름/약칭",
+   "ok": true,
+   "detail": "('데일리 인스타무드 필터 · 오프라인 프리셋', '인스타무드')"
+  },
+  {
+   "name": "manifest 테마/배경 = 포그 그레이",
+   "ok": true,
+   "detail": "('#f3f4f2', '#f3f4f2')"
+  },
+  {
+   "name": "manifest 아이콘 192/512",
+   "ok": true,
+   "detail": "['./icon-192.png', './icon-512.png', './icon.svg']"
+  },
+  {
+   "name": "파일 존재: icon-192.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "파일 존재: icon-512.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "파일 존재: icon.svg",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "파일 존재: sw.js",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "파일 존재: robots.txt",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "파일 존재: manifest.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sw.js 캐시 이름 v1",
+   "ok": true,
+   "detail": "[\"const CACHE = 'daily-instamood-v1';\"]"
+  },
+  {
+   "name": "robots.txt 전체 차단",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "외부 CDN/폰트 링크 없음",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "외부 http(s) 참조 없음(스크립트/스타일/img)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "시작 화면 CTA 표시",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "히어로 카피 \"인스타 무드\"",
+   "ok": true,
+   "detail": "매일의 사진에\n인스타 무드를."
+  },
+  {
+   "name": "편집 화면 진입",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "기본 필터 = EP01 꾸안꾸의 정석",
+   "ok": true,
+   "detail": "{\"fid\": \"ep01\", \"strength\": 50, \"bright\": 0, \"warm\": 0, \"contrast\": 0}"
+  },
+  {
+   "name": "기본 강도 50%",
+   "ok": true,
+   "detail": "50"
+  },
+  {
+   "name": "밝기/따뜻함/대비 기본 0",
+   "ok": true,
+   "detail": "{\"fid\": \"ep01\", \"strength\": 50, \"bright\": 0, \"warm\": 0, \"contrast\": 0}"
+  },
+  {
+   "name": "강도 슬라이더 표시 50%",
+   "ok": true,
+   "detail": "50%"
+  },
+  {
+   "name": "미세 보정 접힘 상태로 시작",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "필터 칩 11개(원본+10종)",
+   "ok": true,
+   "detail": "11"
+  },
+  {
+   "name": "10종 프리셋 이름/순서 일치",
+   "ok": true,
+   "detail": "['원본', '꾸안꾸의 정석', '햇살 아래 고양이', '품절대란 톤업크림', '웨이팅 맛집', '소프트 렌더리', '심폐소생술', '선사인 가든', '비치리조트', 'Party in The USA', 'PM 17:30']"
+  },
+  {
+   "name": "EP 번호 01~10 부여",
+   "ok": true,
+   "detail": "['', '01', '02', '03', '04', '05', '06', '07', '08', '09', '10']"
+  },
+  {
+   "name": "칩 라벨 11개 모두 표시",
+   "ok": true,
+   "detail": "['원본', '꾸안꾸의 정석', '햇살 아래 고양이', '품절대란 톤업크림', '웨이팅 맛집', '소프트 렌더리', '심폐소생술', '선사인 가든', '비치리조트', 'Party in The USA', 'PM 17:30']"
+  },
+  {
+   "name": "워크 캔버스 = 사진 크기",
+   "ok": true,
+   "detail": "{'w': 1200, 'h': 900}"
+  },
+  {
+   "name": "칩 이름이 줄 밖으로 넘치지 않음",
+   "ok": true,
+   "detail": "{'barBottom': 665.0625, 'nmBottom': 657.0625, 'rowTop': 674.0625}"
+  },
+  {
+   "name": "포그 그레이 라이트 배경(--bg #f3f4f2)",
+   "ok": true,
+   "detail": "#f3f4f2"
+  },
+  {
+   "name": "딥 차콜 글자(--ink ##1b1d20)",
+   "ok": true,
+   "detail": "#1b1d20"
+  },
+  {
+   "name": "스카이 포인트(--sky ##7fa6c0)",
+   "ok": true,
+   "detail": "#7fa6c0"
+  },
+  {
+   "name": "크림필터 버터 옐로 팔레트 아님",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "시스템 폰트 스택(-apple-system)",
+   "ok": true,
+   "detail": "-apple-system, BlinkMacSystemFont, \"Apple SD Gothic Neo\", Pretendard, \"Pretendar"
+  },
+  {
+   "name": "CTA 는 딥 차콜 버튼",
+   "ok": true,
+   "detail": "linear-gradient(178deg, rgb(43, 47, 52) 0%, rgb(27, 29, 32) 62%, rgb(21, 23, 26) 100%)"
+  },
+  {
+   "name": "라운드(버튼 15px · 패널 20px)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ep01 적용됨",
+   "ok": true,
+   "detail": "{'fid': 'ep01', 'strength': 100, 'bright': 0, 'warm': 0, 'contrast': 0}"
+  },
+  {
+   "name": "ep02 적용됨",
+   "ok": true,
+   "detail": "{'fid': 'ep02', 'strength': 100, 'bright': 0, 'warm': 0, 'contrast': 0}"
+  },
+  {
+   "name": "ep03 적용됨",
+   "ok": true,
+   "detail": "{'fid': 'ep03', 'strength': 100, 'bright': 0, 'warm': 0, 'contrast': 0}"
+  },
+  {
+   "name": "ep04 적용됨",
+   "ok": true,
+   "detail": "{'fid': 'ep04', 'strength': 100, 'bright': 0, 'warm': 0, 'contrast': 0}"
+  },
+  {
+   "name": "ep05 적용됨",
+   "ok": true,
+   "detail": "{'fid': 'ep05', 'strength': 100, 'bright': 0, 'warm': 0, 'contrast': 0}"
+  },
+  {
+   "name": "EP01 꾸안꾸 — 채도 낮춤(차분)",
+   "ok": true,
+   "detail": "(47.3, 33.6)"
+  },
+  {
+   "name": "EP02 햇살 — 밝고 따뜻함",
+   "ok": true,
+   "detail": "(89.7, 99.4, 44.3, 55.3)"
+  },
+  {
+   "name": "EP03 톤업 — 노란기 제거 + 밝아짐",
+   "ok": true,
+   "detail": "(44.3, 30.4, 89.7, 96.9)"
+  },
+  {
+   "name": "EP04 맛집 — 따뜻하고 진한 색",
+   "ok": true,
+   "detail": "(62.9, 66.0)"
+  },
+  {
+   "name": "EP05 렌더리 — 하얗게(밝기) + 선명",
+   "ok": true,
+   "detail": "(89.7, 93.4)"
+  },
+  {
+   "name": "프리셋끼리 서로 다른 결과(시그니처 평균 차이 > 1.2)",
+   "ok": true,
+   "detail": "3.91"
+  },
+  {
+   "name": "ep06 적용됨",
+   "ok": true,
+   "detail": "{'fid': 'ep06', 'strength': 100, 'bright': 0, 'warm': 0, 'contrast': 0}"
+  },
+  {
+   "name": "ep09 적용됨",
+   "ok": true,
+   "detail": "{'fid': 'ep09', 'strength': 100, 'bright': 0, 'warm': 0, 'contrast': 0}"
+  },
+  {
+   "name": "ep10 적용됨",
+   "ok": true,
+   "detail": "{'fid': 'ep10', 'strength': 100, 'bright': 0, 'warm': 0, 'contrast': 0}"
+  },
+  {
+   "name": "EP06 심폐소생술 — 비비드 + 대비",
+   "ok": true,
+   "detail": "(47.3, 66.0, 52.3, 59.7)"
+  },
+  {
+   "name": "EP09 Party — 비비드 + 대비",
+   "ok": true,
+   "detail": "(47.3, 67.3)"
+  },
+  {
+   "name": "EP10 PM 17:30 — 따뜻한 골든 + 매트(암부 리프트)",
+   "ok": true,
+   "detail": "(56.1, 44.3, 0.018, 0.163)"
+  },
+  {
+   "name": "강도 0% = 원본과 거의 같음",
+   "ok": true,
+   "detail": "(47.3, 47.3)"
+  },
+  {
+   "name": "강도 50%는 0과 100 사이",
+   "ok": true,
+   "detail": "(47.3, 41.3, 35.7)"
+  },
+  {
+   "name": "강도 100%가 가장 강함",
+   "ok": true,
+   "detail": "(93.3, 96.9)"
+  },
+  {
+   "name": "EP07 선사인 가든 — 그린 강조",
+   "ok": true,
+   "detail": "(-18.6, -17.81)"
+  },
+  {
+   "name": "EP08 비치리조트 — 블루/시원한 톤",
+   "ok": true,
+   "detail": "(-21.35, -17.41, 77.53, 80.75)"
+  },
+  {
+   "name": "미세 보정 펼치기",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "밝기 +20 → 밝아짐",
+   "ok": true,
+   "detail": "(94.5, 112.9)"
+  },
+  {
+   "name": "밝기 값 표시 +20",
+   "ok": true,
+   "detail": "+20"
+  },
+  {
+   "name": "따뜻함 +20 → R-B 증가",
+   "ok": true,
+   "detail": "(57.1, 72.7)"
+  },
+  {
+   "name": "대비 +20 → 표준편차 증가",
+   "ok": true,
+   "detail": "(61.2, 71.8)"
+  },
+  {
+   "name": "대비 값 표시 +20",
+   "ok": true,
+   "detail": "+20"
+  },
+  {
+   "name": "설정 리셋 → 강도 50 · 밝기 0 · 따뜻함 0 · 대비 0",
+   "ok": true,
+   "detail": "{\"fid\": \"ep02\", \"strength\": 50, \"bright\": 0, \"warm\": 0, \"contrast\": 0}"
+  },
+  {
+   "name": "설정 리셋은 필터 선택 유지",
+   "ok": true,
+   "detail": "ep02"
+  },
+  {
+   "name": "슬라이더 표시도 초기화",
+   "ok": true,
+   "detail": "('50%', '0')"
+  },
+  {
+   "name": "세션 셋팅 갱신(리셋값)",
+   "ok": true,
+   "detail": "{\"fid\": \"ep02\", \"strength\": 50, \"bright\": 0, \"warm\": 0, \"contrast\": 0}"
+  },
+  {
+   "name": "여러 장 열기(2장)",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "name": "썸네일 바 표시",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "사진1 설정",
+   "ok": true,
+   "detail": "{\"fid\": \"ep10\", \"strength\": 80, \"bright\": 0, \"warm\": 0, \"contrast\": 0}"
+  },
+  {
+   "name": "사진2로 전환",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "사진2는 열릴 때의 세션 셋팅 유지",
+   "ok": true,
+   "detail": "{\"fid\": \"ep01\", \"strength\": 50, \"bright\": 0, \"warm\": 0, \"contrast\": 0}"
+  },
+  {
+   "name": "사진별 설정 분리(사진1 ep10/80 · 사진2 ep06/30)",
+   "ok": true,
+   "detail": "[{\"fid\": \"ep10\", \"strength\": 80, \"bright\": 0, \"warm\": 0, \"contrast\": 0}, {\"fid\": \"ep06\", \"strength\": 30, \"bright\": 0, \"warm\": 0, \"contrast\": 0}]"
+  },
+  {
+   "name": "전체 적용 버튼 표시",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "전체 사진에 적용 — 두 장 모두 ep06/30",
+   "ok": true,
+   "detail": "[{\"fid\": \"ep06\", \"strength\": 30, \"bright\": 0, \"warm\": 0, \"contrast\": 0}, {\"fid\": \"ep06\", \"strength\": 30, \"bright\": 0, \"warm\": 0, \"contrast\": 0}]"
+  },
+  {
+   "name": "< 한 번으로 전체 적용 되돌림",
+   "ok": true,
+   "detail": "[{\"fid\": \"ep10\", \"strength\": 80, \"bright\": 0, \"warm\": 0, \"contrast\": 0}, {\"fid\": \"ep06\", \"strength\": 30, \"bright\": 0, \"warm\": 0, \"contrast\": 0}]"
+  },
+  {
+   "name": "> 다시 실행",
+   "ok": true,
+   "detail": "[{\"fid\": \"ep06\", \"strength\": 30, \"bright\": 0, \"warm\": 0, \"contrast\": 0}, {\"fid\": \"ep06\", \"strength\": 30, \"bright\": 0, \"warm\": 0, \"contrast\": 0}]"
+  },
+  {
+   "name": "칩 줄 CSS: touch-action pan-x",
+   "ok": true,
+   "detail": "pan-x"
+  },
+  {
+   "name": "칩 줄 CSS: overscroll-behavior-y none",
+   "ok": true,
+   "detail": "none"
+  },
+  {
+   "name": "칩 줄 CSS: overflow-y hidden · overflow-x auto",
+   "ok": true,
+   "detail": "('hidden', 'auto')"
+  },
+  {
+   "name": "칩 줄 높이 고정(< 96px)",
+   "ok": true,
+   "detail": "86px"
+  },
+  {
+   "name": "칩 줄이 가로 스크롤 가능(넘침)",
+   "ok": true,
+   "detail": "(804, 368)"
+  },
+  {
+   "name": "세로로 밀어도 칩 줄이 안 움직임",
+   "ok": true,
+   "detail": "(0, 0)"
+  },
+  {
+   "name": "세로로 밀어도 좌우 위치 그대로",
+   "ok": true,
+   "detail": "(0, 0)"
+  },
+  {
+   "name": "세로로 밀어도 패널/화면 고정",
+   "ok": true,
+   "detail": "(567.0625, 567.0625)"
+  },
+  {
+   "name": "가로로 밀면 좌우 이동",
+   "ok": true,
+   "detail": "(0, 205)"
+  },
+  {
+   "name": "가로 이동 중 세로 고정",
+   "ok": true,
+   "detail": "(0, 567.0625)"
+  },
+  {
+   "name": "되돌려 밀면 원위치",
+   "ok": true,
+   "detail": "(205, 20)"
+  },
+  {
+   "name": "꾹 누르는 동안 원본 배지 표시",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "꾹 누르면 원본(필터 전) 표시",
+   "ok": true,
+   "detail": "(15.45, 44.3, 56.1)"
+  },
+  {
+   "name": "손을 떼면 필터본 복귀",
+   "ok": true,
+   "detail": "(56.1, 56.1)"
+  },
+  {
+   "name": "크게 보기 버튼 표시",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "라이트박스 열림",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "라이트박스 이미지 로드",
+   "ok": true,
+   "detail": "{'w': 1200, 'h': 900, 'r': 125.35498046875, 'g': 101.230224609375, 'b': 69.0478515625, 'wb': 56.30712890625}"
+  },
+  {
+   "name": "라이트박스에 필터 반영(현재 결과와 같은 방향)",
+   "ok": true,
+   "detail": "(56.3, 56.1)"
+  },
+  {
+   "name": "라이트박스에서도 꾹 누르면 원본 배지",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "라이트박스 원본 배지 해제",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "라이트박스 닫힘",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "자르기 모드 진입",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "자르기 중 필터 칩 숨김",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "4:5 자르기 적용",
+   "ok": true,
+   "detail": "0.8"
+  },
+  {
+   "name": "자르기 후 캔버스 비율 4:5",
+   "ok": true,
+   "detail": "(720, 900)"
+  },
+  {
+   "name": "90° 회전",
+   "ok": true,
+   "detail": "{'rot': 90, 'flip': False}"
+  },
+  {
+   "name": "좌우반전",
+   "ok": true,
+   "detail": "{'rot': 90, 'flip': True}"
+  },
+  {
+   "name": "초기화 — 자르기/회전/반전/필터 원복",
+   "ok": true,
+   "detail": "{\"id\": 1, \"name\": \"indoor_warm.jpg\", \"rect\": {\"x\": 0, \"y\": 0, \"w\": 1, \"h\": 1}, \"geom\": {\"rot\": 0, \"flip\": false}, \"cfg\": {\"fid\": \"none\", \"strength\": 50, \"bright\": 0, \"warm\": 0, \"contrast\": 0}}"
+  },
+  {
+   "name": "저장 시트 열림",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "저장 시트 미리보기 로드",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "현재 사진 탭 활성",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "PNG 저장 다운로드",
+   "ok": true,
+   "detail": "['/workspace/downloads/daily-instamood-filter/test/downloads/daily-instamood-20261128-060657.png']"
+  },
+  {
+   "name": "파일명 daily-instamood-*.png",
+   "ok": true,
+   "detail": "daily-instamood-20261128-060657.png"
+  },
+  {
+   "name": "PNG 원본 해상도 유지(1200x900)",
+   "ok": true,
+   "detail": "(1200, 900)"
+  },
+  {
+   "name": "PNG 에 필터 반영",
+   "ok": true,
+   "detail": "(111.7, 111.2)"
+  },
+  {
+   "name": "JPG 저장 다운로드",
+   "ok": true,
+   "detail": "['/workspace/downloads/daily-instamood-filter/test/downloads/daily-instamood-20261128-060657.jpg']"
+  },
+  {
+   "name": "JPG 형식/해상도",
+   "ok": true,
+   "detail": "('JPEG', (1200, 900))"
+  },
+  {
+   "name": "저장 알림창 표시",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "알림 문구 \"저장이 완료되었어요\"",
+   "ok": true,
+   "detail": "저장이 완료되었어요"
+  },
+  {
+   "name": "약 2초 뒤 알림창 사라짐",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "전체 사진 탭 활성",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "전체 JPG 2장 저장",
+   "ok": true,
+   "detail": "['daily-instamood-20261128-060708-1.jpg', 'daily-instamood-20261128-060708-2.jpg']"
+  },
+  {
+   "name": "전체 저장 파일명 -1 / -2",
+   "ok": true,
+   "detail": "['daily-instamood-20261128-060708-1.jpg', 'daily-instamood-20261128-060708-2.jpg']"
+  },
+  {
+   "name": "전체 저장 알림",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "전체 저장 시트 닫힘",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "사진 앱 저장 → 공유 시트 호출",
+   "ok": true,
+   "detail": "{'files': [{'name': 'daily-instamood-20261128-060712.jpg', 'type': 'image/jpeg'}], 'title': '데일리 인스타무드 필터'}"
+  },
+  {
+   "name": "공유 파일 jpg · 앱 이름",
+   "ok": true,
+   "detail": "{'files': [{'name': 'daily-instamood-20261128-060712.jpg', 'type': 'image/jpeg'}], 'title': '데일리 인스타무드 필터'}"
+  },
+  {
+   "name": "공유 성공 시 완료 알림",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "공유 실패 → \"저장 실패 / 잠시후 다시 시도해주세요\"",
+   "ok": true,
+   "detail": "저장 실패 / 잠시후 다시 시도해주세요"
+  },
+  {
+   "name": "공유 미지원 → 길게 눌러 저장 오버레이",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "오버레이에 저장 이미지 로드",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "오버레이 닫기",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "서비스 워커 컨트롤러 활성",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "오프라인 새로고침에서도 앱 로드",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "오프라인에서도 사진 열고 필터 적용",
+   "ok": true,
+   "detail": "{'w': 1200, 'h': 900}"
+  },
+  {
+   "name": "슬라이더 3회 렌더 3초 이내",
+   "ok": true,
+   "detail": "144.4"
+  },
+  {
+   "name": "외부 요청 0건",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "모든 요청이 같은 출처",
+   "ok": true,
+   "detail": "19"
+  },
+  {
+   "name": "콘솔 에러 0건",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "페이지 에러 0건",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "shots": [
+  "/workspace/downloads/daily-instamood-filter/test/screens/chromium_01_editor.png",
+  "/workspace/downloads/daily-instamood-filter/test/screens/chromium_02_start_theme.png",
+  "/workspace/downloads/daily-instamood-filter/test/screens/chromium_03_preset_ep05.png",
+  "/workspace/downloads/daily-instamood-filter/test/screens/chromium_04_preset_ep10.png",
+  "/workspace/downloads/daily-instamood-filter/test/screens/chromium_05_outdoor_ep08.png",
+  "/workspace/downloads/daily-instamood-filter/test/screens/chromium_06_multi.png",
+  "/workspace/downloads/daily-instamood-filter/test/screens/chromium_07_touch_slide.png",
+  "/workspace/downloads/daily-instamood-filter/test/screens/chromium_08_zoom.png",
+  "/workspace/downloads/daily-instamood-filter/test/screens/chromium_09_crop.png",
+  "/workspace/downloads/daily-instamood-filter/test/screens/chromium_10_export.png",
+  "/workspace/downloads/daily-instamood-filter/test/screens/chromium_11_save_overlay.png",
+  "/workspace/downloads/daily-instamood-filter/test/screens/chromium_12_offline.png"
+ ],
+ "console": [],
+ "pageerrors": [],
+ "requests": [
+  "http://127.0.0.1:8802/",
+  "http://127.0.0.1:8802/",
+  "http://127.0.0.1:8802/",
+  "http://127.0.0.1:8802/",
+  "http://127.0.0.1:8802/",
+  "http://127.0.0.1:8802/",
+  "http://127.0.0.1:8802/",
+  "http://127.0.0.1:8802/",
+  "http://127.0.0.1:8802/",
+  "http://127.0.0.1:8802/",
+  "http://127.0.0.1:8802/",
+  "http://127.0.0.1:8802/",
+  "http://127.0.0.1:8802/",
+  "http://127.0.0.1:8802/",
+  "http://127.0.0.1:8802/",
+  "http://127.0.0.1:8802/",
+  "http://127.0.0.1:8802/",
+  "http://127.0.0.1:8802/",
+  "http://127.0.0.1:8802/"
+ ],
+ "downloads": [
+  "/workspace/downloads/daily-instamood-filter/test/downloads/daily-instamood-20261128-060657.png",
+  "/workspace/downloads/daily-instamood-filter/test/downloads/daily-instamood-20261128-060657.jpg",
+  "/workspace/downloads/daily-instamood-filter/test/downloads/daily-instamood-20261128-060708-1.jpg",
+  "/workspace/downloads/daily-instamood-filter/test/downloads/daily-instamood-20261128-060708-2.jpg"
+ ],
+ "perf": {
+  "slider_render_ms_3x": 144.4
+ },
+ "summary": {
+  "total": 140,
+  "passed": 140
+ }
+}
