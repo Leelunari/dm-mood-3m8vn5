@@ -168,7 +168,48 @@ SIG_JS = """() => {
 }"""
 
 STATE_JS = "() => window.__insta.state"
+ZOOM_STATS = """() => {
+  const im = document.getElementById('zoomImg');
+  if (!im || !im.complete || !im.naturalWidth) return null;
+  const N = 64, c = document.createElement('canvas');
+  c.width = N; c.height = N;
+  const x = c.getContext('2d');
+  x.drawImage(im, 0, 0, N, N);
+  const d = x.getImageData(0, 0, N, N).data;
+  let r = 0, g = 0, b = 0, lum = 0, n = 0;
+  for (let i = 0; i < d.length; i += 4) {
+    r += d[i]; g += d[i + 1]; b += d[i + 2];
+    lum += 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+    n++;
+  }
+  return {w: im.naturalWidth, h: im.naturalHeight, r: r / n, g: g / n, b: b / n,
+          lum: lum / n, wb: (r - b) / n, n: n};
+}"""
 TOAST_OPEN = "() => document.getElementById('savedToast').classList.contains('open')"
+TOAST_GEO = """() => {
+  const el = document.getElementById('savedToast');
+  const r = el.getBoundingClientRect();
+  const cs = getComputedStyle(el);
+  return {open: el.classList.contains('open'), top: r.top, h: r.height, w: r.width,
+          fs: parseFloat(cs.fontSize), padTop: parseFloat(cs.paddingTop),
+          cy: r.top + r.height / 2, vh: window.innerHeight,
+          text: el.innerText.replace('\\n', ' / ')};
+}"""
+BUSY_OPEN = "() => document.getElementById('busy').classList.contains('open')"
+BUSY_TEXT = "() => document.getElementById('busyText').textContent"
+BUSY_LOG_START = """() => {
+  window.__busyLog = [];
+  if (window.__busyT) clearInterval(window.__busyT);
+  window.__busyT = setInterval(() => {
+    if (document.getElementById('busy').classList.contains('open')) {
+      window.__busyLog.push(document.getElementById('busyText').textContent);
+    }
+  }, 40);
+}"""
+BUSY_LOG_READ = """() => {
+  if (window.__busyT) { clearInterval(window.__busyT); window.__busyT = 0; }
+  return window.__busyLog || [];
+}"""
 PERF_JS = """() => {
   const t0 = performance.now();
   const i = document.getElementById('strength');
@@ -308,7 +349,7 @@ def seg_boot(page, engine, s1):
     for f in ('icon-192.png', 'icon-512.png', 'icon.svg', 'sw.js', 'robots.txt', 'manifest.json'):
         check('파일 존재: %s' % f, (ROOT / f).exists())
     sw_src = (ROOT / 'sw.js').read_text(encoding='utf-8')
-    check('sw.js 캐시 이름 v1', "CACHE = 'daily-instamood-v1'" in sw_src,
+    check('sw.js 캐시 이름 v2', "CACHE = 'daily-instamood-v2'" in sw_src,
           [ln for ln in sw_src.splitlines() if 'CACHE =' in ln][:1])
     check('robots.txt 전체 차단', (ROOT / 'robots.txt').read_text().strip().endswith('Disallow: /'))
 
@@ -655,6 +696,133 @@ def seg_compare_zoom(page, engine, s1):
     check('라이트박스 닫힘', not page.is_visible('#zoomBox'))
 
 
+def seg_zoom_adjust(page, engine, s1):
+    """크게 보기 안 조절 바 — 강도/미세보정 실시간 반영 + 편집 화면 완전 동기화."""
+    open_app(page, s1)
+    pick(page, 'ep10', 50)
+    h0 = state(page)['history']['len']
+    page.click('#zoomBtn')
+    page.wait_for_function("() => window.__insta.state.zooming", timeout=15000)
+    wait(page, 700)
+
+    geo = page.evaluate("""() => {
+      const vp = window.innerHeight;
+      const img = document.getElementById('zoomImg').getBoundingClientRect();
+      const p = document.getElementById('zoomPanel').getBoundingClientRect();
+      const ids = ['zStrength', 'zBright', 'zWarm', 'zContrast'];
+      const rows = ids.map(id => document.getElementById(id));
+      return {ids: ids, values: rows.map(i => i.value),
+              heights: rows.map(i => i.getBoundingClientRect().height),
+              top: p.top, h: p.height, imgBottom: img.y + img.height, imgH: img.height,
+              vp: vp, vis: rows.map(i => !!(i.offsetWidth || i.offsetHeight)),
+              chip: document.getElementById('zoomFilterName').textContent.trim(),
+              fold: document.getElementById('zoomFold').textContent.trim()};
+    }""")
+    check('크게 보기 안에 필터 조절 바 표시', page.is_visible('#zoomPanel') and all(geo['vis']), geo['ids'])
+    check('조절 바 터치하기 편한 높이(26px 이상)', all(h >= 26 for h in geo['heights']), [round(h) for h in geo['heights']])
+    check('조절 바가 큰 사진을 가리지 않음', geo['top'] >= geo['imgBottom'] - 1 and geo['imgBottom'] <= geo['vp'],
+          'panel top=%.0f img bottom=%.0f' % (geo['top'], geo['imgBottom']))
+    check('조절 바 높이가 화면의 1/4 이하', geo['h'] <= geo['vp'] * 0.25, '%.0f / %d' % (geo['h'], geo['vp']))
+    check('조절 바 초기값 = 편집 화면 값(50/0/0/0)', geo['values'] == ['50', '0', '0', '0'], geo['values'])
+    check('지금 고른 필터 이름을 조절 바에 표시', 'EP10' in geo['chip'] and 'PM 17:30' in geo['chip'], geo['chip'])
+    check('접기 버튼 있음', '접기' in geo['fold'], geo['fold'])
+    shot(page, '12_zoom_adjust')
+
+    z0 = page.evaluate(ZOOM_STATS)
+    page.evaluate("""() => {
+      const i = document.getElementById('zStrength');
+      i.value = '100';
+      i.dispatchEvent(new Event('input', { bubbles: true }));
+    }""")
+    wait(page, 1000)
+    z1 = page.evaluate(ZOOM_STATS)
+    mid = state(page)['docs'][0]['cfg']
+    check('큰 사진에 강도 변경이 실시간 반영', z1 and z0 and abs(z1['lum'] - z0['lum']) > 2.5,
+          'Δlum=%.2f' % ((z1['lum'] - z0['lum']) if (z1 and z0) else 0))
+    check('강도 값이 사진 상태에 바로 들어감', mid['strength'] == 100, mid)
+    v1 = stats(page)
+    check('큰 사진과 편집 캔버스가 같은 색감',
+          bool(z1 and abs(z1['wb'] - v1['wb']) < 6 and abs(z1['lum'] - v1['lum']) < 6),
+          ('zoom', z1 and round(z1['wb'], 1), z1 and round(z1['lum'], 1), 'view', round(v1['wb'], 1), round(v1['lum'], 1)))
+
+    page.evaluate("""() => {
+      const i = document.getElementById('zWarm');
+      i.value = '25';
+      i.dispatchEvent(new Event('input', { bubbles: true }));
+    }""")
+    wait(page, 1000)
+    z2 = page.evaluate(ZOOM_STATS)
+    check('큰 사진에 따뜻함(+25)이 실시간 반영', z2 and z1 and (z2['wb'] - z1['wb']) > 2,
+          'Δ(B-R)=%.2f' % ((z2['wb'] - z1['wb']) if (z2 and z1) else 0))
+    page.evaluate("""() => {
+      ['zStrength', 'zWarm'].forEach(id => document.getElementById(id)
+        .dispatchEvent(new Event('change', { bubbles: true })));
+    }""")
+    wait(page, 900)
+    st = state(page)
+    cfg = st['docs'][0]['cfg']
+    check('손을 떼면 편집 화면 상태가 같아짐(100/0/+25/0)',
+          cfg['strength'] == 100 and cfg['warm'] == 25 and cfg['bright'] == 0 and cfg['contrast'] == 0, cfg)
+    check('편집 화면 슬라이더도 같이 움작임',
+          page.evaluate("() => [document.getElementById('strength').value, document.getElementById('warm').value]") == ['100', '25'],
+          page.evaluate("() => [document.getElementById('strength').value, document.getElementById('warm').value]"))
+    check('크게 보기 안 조절도 되돌리기 기록에 넣김', st['history']['len'] > h0, (h0, st['history']['len']))
+
+    page.evaluate("""() => {
+      const i = document.getElementById('zContrast');
+      i.value = '20';
+      i.dispatchEvent(new Event('input', { bubbles: true }));
+      i.dispatchEvent(new Event('change', { bubbles: true }));
+    }""")
+    wait(page, 900)
+    check('대비 값도 동기화', state(page)['docs'][0]['cfg']['contrast'] == 20, state(page)['docs'][0]['cfg'])
+    z3 = page.evaluate(ZOOM_STATS)
+
+    ib = page.evaluate("() => { const r = document.getElementById('zoomImg').getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; }")
+    page.mouse.move(ib[0] + ib[2] / 2, ib[1] + ib[3] / 2)
+    page.mouse.down()
+    page.wait_for_function("() => window.__insta.state.zoomOriginal", timeout=10000)
+    wait(page, 400)
+    check('조절 바가 있어도 꾹 누르면 원본', page.is_visible('#zoomBadge'))
+    page.mouse.up()
+    wait(page, 500)
+    check('손을 떼면 필터본 복귀', not page.is_visible('#zoomBadge'))
+
+    ph = page.evaluate("() => document.getElementById('zoomPanel').getBoundingClientRect().height")
+    page.click('#zoomFold')
+    wait(page, 500)
+    folded = page.evaluate("""() => {
+      const p = document.getElementById('zoomPanel');
+      return {h: p.getBoundingClientRect().height, body: !document.getElementById('zoomBody').offsetHeight,
+              label: document.getElementById('zoomFold').textContent.trim()};
+    }""")
+    check('접기 → 슬라이더 접힘·높이 줄어듬', folded['body'] and folded['h'] < ph - 20,
+          '%.0f → %.0f' % (ph, folded['h']))
+    check('접으면 버튼 문구가 "펼치기"', '펼치기' in folded['label'], folded['label'])
+    shot(page, '13_zoom_folded')
+    page.click('#zoomFold')
+    wait(page, 500)
+    check('다시 펼치면 슬라이더 복귀',
+          page.evaluate("() => document.getElementById('zoomBody').offsetHeight") > 60)
+
+    page.click('#zoomClose')
+    wait(page, 700)
+    after = state(page)['docs'][0]['cfg']
+    vs = stats(page)
+    check('닫은 뒤 편집 화면 값 유지(100/0/25/20)',
+          after['strength'] == 100 and after['warm'] == 25 and after['contrast'] == 20, after)
+    check('닫은 뒤 편집 화면 색감 = 크게 보기 색감',
+          bool(z3 and abs(z3['wb'] - vs['wb']) < 12 and abs(z3['lum'] - vs['lum']) < 12),
+          'zoom=(%.1f,%.1f) view=(%.1f,%.1f)' % ((z3['wb'], z3['lum'], vs['wb'], vs['lum']) if z3 else (0, 0, 0, 0)))
+    page.click('#zoomBtn')
+    page.wait_for_function("() => window.__insta.state.zooming", timeout=15000)
+    wait(page, 600)
+    vals = page.evaluate("() => ['zStrength','zBright','zWarm','zContrast'].map(i => document.getElementById(i).value)")
+    check('다시 열면 조절 바에 바꿔 둔 값이 남아 있음', vals == ['100', '0', '25', '20'], vals)
+    page.click('#zoomClose')
+    wait(page, 400)
+
+
 def seg_crop(page, engine, s1):
     open_app(page, s1)
     pick(page, 'ep05', 60)
@@ -700,7 +868,28 @@ def seg_export_one(page, engine, s1, s2):
     pick(page, 'ep04', 100)
     filtered = stats(page)
     page.click('#save')
-    wait(page, 1600)
+    busy_seen = False
+    busy_txt = ''
+    blocked = False
+    try:
+        page.wait_for_function(BUSY_OPEN, timeout=8000)
+        busy_seen = True
+        busy_txt = page.evaluate(BUSY_TEXT)
+        pt = page.evaluate("""() => {
+          const b = document.getElementById('save').getBoundingClientRect();
+          const el = document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2);
+          return !!el && document.getElementById('busy').contains(el);
+        }""")
+        blocked = bool(pt)
+        page.screenshot(path=str(SHOTS / (report['engine'] + '_11_saving.png')), scale='css')
+    except Exception as e:
+        print('  (busy not caught: %s)' % str(e)[:80])
+    check('저장 중 로딩 표시가 뜸', busy_seen and page.evaluate("() => !!document.querySelector('#busy .spinner')"), busy_txt)
+    check('로딩 문구 "저장 중…"', busy_seen and busy_txt.strip().startswith('저장 중'), busy_txt)
+    check('로딩 중 저장 버튼 중복 클릭 차단', blocked, blocked)
+    page.wait_for_selector('#sheet.open', timeout=60000)
+    check('저장이 끝나면 로딩 표시 닫힘', not page.evaluate(BUSY_OPEN))
+    wait(page, 900)
     check('저장 시트 열림', page.is_visible('#sheet') and
           page.evaluate("() => document.getElementById('sheet').classList.contains('open')"))
     check('저장 시트 미리보기 로드', page.evaluate("() => { const i = document.getElementById('previewImg'); return !!i.src; }"))
@@ -725,6 +914,13 @@ def seg_export_one(page, engine, s1, s2):
     check('저장 알림창 표시', page.evaluate(TOAST_OPEN))
     check('알림 문구 "저장이 완료되었어요"', '저장이 완료되었어요' in page.inner_text('#savedToast'),
           page.inner_text('#savedToast').replace('\n', ' / '))
+    geo = page.evaluate(TOAST_GEO)
+    check('알림창 글자·패딩 확대(15px·14px 이상)',
+          geo['fs'] >= 15 and geo['padTop'] >= 14, (geo['fs'], geo['padTop']))
+    check('알림창이 예전(상단 62px)보다 아래 — 화면 세로 45~65% 지점',
+          0.45 <= geo['cy'] / geo['vh'] <= 0.65,
+          'center=%.0f / viewport=%d (%.2f)' % (geo['cy'], geo['vh'], geo['cy'] / geo['vh']))
+    shot(page, '14_toast_big')
     wait(page, 2300)
     check('약 2초 뒤 알림창 사라짐', not page.evaluate(TOAST_OPEN))
     shot(page, '10_export')
@@ -740,8 +936,13 @@ def seg_export_all(page, engine, s1, s2):
     page.click('#tabAll')
     wait(page, 400)
     check('전체 사진 탭 활성', page.evaluate("() => document.querySelector('#sheetTabs .stab.active').dataset.scope === 'all'"))
-    got2 = grab_downloads(page, lambda: page.click('#dlAllJpg'), 2, timeout=120000)
+    got2 = grab_downloads(page, lambda: (
+        page.evaluate(BUSY_LOG_START), page.click('#dlAllJpg')), 2, timeout=120000)
     check('전체 JPG 2장 저장', len(got2) == 2, [g.name for g in got2])
+    busy_log = page.evaluate(BUSY_LOG_READ)
+    check('여러 장 저장 진행 표시 "저장 중… (n/2)"',
+          any('저장 중' in t and '/2' in t for t in busy_log),
+          sorted(set(busy_log))[:6] or 'no samples')
     if len(got2) == 2:
         check('전체 저장 파일명 -1 / -2', all('daily-instamood-' in g.name for g in got2) and
               sorted(g.name[-6:-4] for g in got2) == ['-1', '-2'], [g.name for g in got2])
@@ -849,6 +1050,7 @@ def main():
             ('multi', lambda pg: seg_multi(pg, engine, s1, s2, s3)),
             ('touch', lambda pg: seg_touchslide(pg, engine, s1)),
             ('zoom', lambda pg: seg_compare_zoom(pg, engine, s1)),
+            ('zoom_adjust', lambda pg: seg_zoom_adjust(pg, engine, s1)),
             ('crop', lambda pg: seg_crop(pg, engine, s1)),
             ('export_one', lambda pg: seg_export_one(pg, engine, s1, s2)),
             ('export_all', lambda pg: seg_export_all(pg, engine, s1, s2)),

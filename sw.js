@@ -1,6 +1,6 @@
 /* 데일리 인스타무드 필터 — 오프라인 캐시 서비스 워커
    같은 출처(이 사이트) 파일만 캐시합니다. 외부 요청은 만들지도, 넘기지도 않습니다. */
-const CACHE = 'daily-instamood-v1';
+const CACHE = 'daily-instamood-v2';
 const ASSETS = [
   './',
   './index.html',

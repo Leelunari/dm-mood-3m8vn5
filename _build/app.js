@@ -176,8 +176,22 @@
   var thumbsWrap = $('thumbs');
   var zoomBtn = $('zoomBtn');
   var zoomBox = $('zoomBox');
+  var zoomStage = $('zoomStage');
   var zoomImg = $('zoomImg');
   var zoomBadge = $('zoomBadge');
+  var zoomPanel = $('zoomPanel');
+  var zoomBody = $('zoomBody');
+  var zoomFold = $('zoomFold');
+  var zoomFoldTxt = $('zoomFoldTxt');
+  var zoomFilterName = $('zoomFilterName');
+  var zStrengthInput = $('zStrength');
+  var zStrengthVal = $('zStrengthVal');
+  var zBrightInput = $('zBright');
+  var zBrightVal = $('zBrightVal');
+  var zWarmInput = $('zWarm');
+  var zWarmVal = $('zWarmVal');
+  var zContrastInput = $('zContrast');
+  var zContrastVal = $('zContrastVal');
   var stageEl = document.querySelector('.stage');
   var savedEl = $('savedToast');
   var savedMsgEl = savedEl ? savedEl.querySelector('.msg') : null;
@@ -804,6 +818,7 @@
     contrastVal.textContent = (ct > 0 ? '+' : '') + ct;
     setActiveChip(c.fid);
     paintRanges();
+    syncZoomControls();
   }
 
   var thumbTimer = 0;
@@ -896,6 +911,79 @@
     try { return canvas.toDataURL('image/jpeg', 0.94); } catch (_) { return ''; }
   }
 
+  function signed(v) { return (v > 0 ? '+' : '') + v; }
+
+  /* 크게 보기 안 조절 바를 지금 설정값에 맞춘다 */
+  function syncZoomControls() {
+    var d = curDoc();
+    if (!d || !zStrengthInput) return;
+    var c = d.cfg;
+    zStrengthInput.value = String(c.strength);
+    zStrengthVal.textContent = c.strength + '%';
+    zBrightInput.value = String(c.bright);
+    zBrightVal.textContent = signed(c.bright);
+    zWarmInput.value = String(c.warm);
+    zWarmVal.textContent = signed(c.warm);
+    var ct = c.contrast || 0;
+    zContrastInput.value = String(ct);
+    zContrastVal.textContent = signed(ct);
+    paintRange(zStrengthInput);
+    paintRange(zBrightInput);
+    paintRange(zWarmInput);
+    paintRange(zContrastInput);
+    var f = FILTER_BY_ID[c.fid];
+    zoomFilterName.textContent = f
+      ? ((f.ep ? 'EP' + f.ep + ' ' : '') + f.name)
+      : '원본';
+  }
+
+  /* 크게 보기 안에서 값을 바꾸면 큰 사진에 바로 반영 (프레임당 1번) */
+  var zoomLiveRaf = 0;
+  function zoomLive() {
+    if (zoomLiveRaf) return;
+    var run = function () {
+      zoomLiveRaf = 0;
+      if (!zoomOpen || !ed) return;
+      renderLook();
+      paintView(false);
+      var url = zoomUrl(ed.out);
+      if (!url) return;
+      zoomFilteredUrl = url;
+      zoomOrigUrl = '';
+      if (zoomShowingOrig) { zoomShowingOrig = false; zoomBadge.hidden = true; }
+      zoomImg.src = url;
+      scheduleThumb();
+    };
+    try { zoomLiveRaf = requestAnimationFrame(run); }
+    catch (_) { zoomLiveRaf = 0; setTimeout(run, 16); }
+  }
+
+  /* 슬라이더를 만지는 동안: 값만 바꾸고 큰 사진에 바로 반영 */
+  function zoomCfgInput(input, key, valEl) {
+    var d = curDoc();
+    if (!d || !zoomOpen) return;
+    var v = parseInt(input.value, 10);
+    if (isNaN(v)) return;
+    d.cfg[key] = v;
+    valEl.textContent = (key === 'strength') ? v + '%' : signed(v);
+    paintRange(input);
+    syncSessionFromCurrent();
+    refreshHistoryUI();
+    zoomLive();
+  }
+
+  /* 손을 떼면 메인 편집 화면·첩·히스토리까지 한 번에 동기화 (히스토리 1단계) */
+  function zoomCfgCommit() {
+    if (!curDoc()) return;
+    afterCfgChange(true);
+  }
+
+  function bindZoomSlider(input, key, valEl) {
+    if (!input) return;
+    input.addEventListener('input', function () { zoomCfgInput(input, key, valEl); });
+    input.addEventListener('change', zoomCfgCommit);
+  }
+
   /* 버튼을 사진 우상단 모서리에 붙인다 (사진이 작아도 사진 옆에 붙어 있게) */
   function positionZoomBtn() {
     if (!zoomBtn || !stageEl || !ed) return;
@@ -920,6 +1008,7 @@
     zoomShowingOrig = false;
     zoomBadge.hidden = true;
     zoomImg.src = url;
+    syncZoomControls();                            // 조절 바를 지금 값으로
     zoomBox.hidden = false;
     zoomOpen = true;
     document.body.classList.add('zooming');
@@ -1303,7 +1392,8 @@
   function openSheet() {
     var d = curDoc();
     if (!d) return;
-    busy(true, '저장할 이미지를 만드는 중…');
+    if (busyEl.classList.contains('open')) return;   // 저장 중 중복 클릭 방지
+    busy(true, '저장 중…');
     sleep(40).then(function () {
       var canvas = exportCanvasFor(d);
       var pvUrl = makePreview(canvas);
@@ -1405,7 +1495,8 @@
 
   function shareAllDocs() {
     if (docs.length < 2) return;
-    busy(true, '사진 ' + docs.length + '장을 준비하는 중…');
+    if (busyEl.classList.contains('open')) return;
+    busy(true, '저장 중…');
     buildExportBlobs('image/jpeg', 0.94, function (blobs) {
       busy(false);
       var files = [];
@@ -1429,13 +1520,14 @@
         }
       } catch (_) { showSavedFail(); }
     }, function (n, total) {
-      busy(true, '사진 ' + n + '/' + total + ' 준비 중…');
+      busy(true, '저장 중… (' + n + '/' + total + ')');
     });
   }
 
   function downloadAllDocs(type, q) {
     if (docs.length < 2) return;
-    busy(true, '사진 ' + docs.length + '장을 저장하는 중…');
+    if (busyEl.classList.contains('open')) return;
+    busy(true, '저장 중…');
     buildExportBlobs(type, q, function (blobs) {
       var i = 0, ok = 0;
       function step() {
@@ -1466,7 +1558,7 @@
       }
       step();
     }, function (n, total) {
-      busy(true, '사진 ' + n + '/' + total + ' 저장 중…');
+      busy(true, '저장 중… (' + n + '/' + total + ')');
     });
   }
 
@@ -1740,6 +1832,7 @@
   zoomBtn.addEventListener('click', openZoom);
   $('zoomClose').addEventListener('click', closeZoom);
   zoomBox.addEventListener('click', function (e) { if (e.target === zoomBox) closeZoom(); });
+  zoomStage.addEventListener('click', function (e) { if (e.target === zoomStage) closeZoom(); });
   zoomImg.addEventListener('pointerdown', function (e) {
     if (e && e.cancelable) e.preventDefault();
     zoomShowOriginal();
@@ -1747,6 +1840,17 @@
   window.addEventListener('pointerup', zoomShowFiltered);
   window.addEventListener('pointercancel', zoomShowFiltered);
   zoomImg.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  /* 크게 보기 안 조절 바 — 강도·밝기·따뜻함·대비 / 접기·펼치기 */
+  bindZoomSlider(zStrengthInput, 'strength', zStrengthVal);
+  bindZoomSlider(zBrightInput, 'bright', zBrightVal);
+  bindZoomSlider(zWarmInput, 'warm', zWarmVal);
+  bindZoomSlider(zContrastInput, 'contrast', zContrastVal);
+  zoomFold.addEventListener('click', function () {
+    var folded = !zoomPanel.classList.contains('folded');
+    zoomPanel.classList.toggle('folded', folded);
+    zoomFold.setAttribute('aria-expanded', folded ? 'false' : 'true');
+    zoomFoldTxt.textContent = folded ? '펼치기' : '접기';
+  });
   window.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' || e.key === 'Esc') closeZoom();
   });
